@@ -73,7 +73,8 @@ streamlit run app/streamlit_app.py
 ## Files
 
 ```
-NewsLens_FakeNews.ipynb   notebook with all results
+NewsLens_FakeNews.ipynb   training and evaluation
+NewsLens_Review.ipynb     deployment checks, formatting tests and assignment checklist
 NewsLens_FakeNews.py      the same pipeline as a script
 requirements.txt          packages for training
 app/                      web app, trained model and model card
@@ -109,9 +110,29 @@ We used the same settings and pasted only the article bodies. NewsLens read all 
 
 **What we found.** NewsLens put 9 of the 10 articles in the unreliable group at the 0.5 cutoff. Only the AP article landed in the reliable group. Even two reports about AI risks scored very differently (AP 0.021 and The New York Times 0.899).
 
-The 98.1% accuracy came from the original dataset. We picked these ten examples by hand and didn’t independently verify their claims, so we can’t calculate accuracy on current news from them. Differences in vocabulary and writing style since the 2016 election could help explain the pattern, but these tests alone can’t tell us why it happened.
+The 98.1% accuracy came from the original test set. We picked these ten articles by hand and didn’t independently verify their claims, so the nine flags can’t tell us the model’s accuracy on current news.
 
-**What we’d test next.** First, run the same saved examples through the notebook and the live app to check that the scores match. Then test a larger set of recent articles with independently verified labels from both classes. Keep the cutoff fixed and measure how often the model flags reliable reports, broken down by publisher and topic.
+### Did the live app reproduce the notebook?
+
+Yes. On Dec 17, 2026, the five built-in examples got the same labels and scores to three decimal places in the notebook and the live app. Running the saved CNN again also reproduced all 2,749 test predictions, including its 51 mistakes.
+
+### How much does formatting matter?
+
+We kept the model and the 0.5 cutoff fixed. Each test started from the original article bodies. A false positive means NewsLens flagged an article the dataset labelled reliable.
+
+| Change to the test articles | Labels that changed | False positives | Accuracy |
+|---|---:|---:|---:|
+| No change | 0 | 19 | 98.14% |
+| Straight quotes and apostrophes | 88 | 91 | 95.82% |
+| Hyphens instead of em dashes | 60 | 68 | 96.76% |
+| Hyphens and adjusted quote spacing | 185 | 183 | 92.58% |
+| First 100 words only | 260 | 237 | 90.29% |
+
+The wording stayed the same in the punctuation tests. Yet changing dashes and quote spacing together raised false positives from 19 to 183. We also found that 1,252 of the 1,460 reliable test articles had headlines ending in either “The New York Times” or “Breitbart”. The CNN only reads the body, but publishers can still have distinctive writing and formatting habits.
+
+Changing quotes and apostrophes left the AP and New York Times articles in their original groups. Formatting matters, but these checks don’t explain all nine flags. Our next test would use independently labelled recent reports from publishers kept out of training and compare false positives by publisher and topic.
+
+[Run the checks and see the assignment checklist](NewsLens_Review.ipynb) using the training environment. The notebook loads the saved model without retraining. The live scores are recorded observations from Dec 17.
 
 ## Limits
 
@@ -128,12 +149,9 @@ We are brothers and live together, so we worked on the whole project side by sid
 
 ## Use of AI tools
 
-We used two AI tools:
+We used ChatGPT to review the assignment requirements, test the live app, run the follow-up checks and help write the review notebook and README. We also used Claude to review our work against the assignment requirements.
 
-- **ChatGPT** To review our work and make sure were following rubric properly
-- **Claude** To review our work and make sure were following rubric properly
-
-We trained the final models and produced the results on our own computer.
+We trained the final models and produced the original test results on our own computer.
 
 ## References
 
