@@ -1,0 +1,4 @@
+split,articles,groups,unreliable_share
+test,2749,801,0.469
+train,14428,3737,0.471
+validation,2423,801,0.47

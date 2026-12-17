@@ -1,0 +1,11 @@
+tensorflow-cpu==2.16.1; sys_platform != "darwin" or platform_machine != "arm64"
+tensorflow==2.16.1; sys_platform == "darwin" and platform_machine == "arm64"
+keras==3.6.0
+numpy==1.26.4
+pandas==2.2.3
+scikit-learn==1.6.1
+matplotlib==3.10.1
+mlflow==2.17.2
+ipython>=8.20,<10
+ipykernel>=6.29,<8
+notebook>=7,<8

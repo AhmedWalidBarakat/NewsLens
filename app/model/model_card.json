@@ -1,0 +1,24 @@
+{
+  "name": "Body CNN, 400 words, 10k",
+  "input": "body",
+  "architecture": "cnn",
+  "words_read": 400,
+  "vocabulary": 10000,
+  "threshold": 0.5,
+  "test_metrics": {
+    "accuracy": 0.981447799199709,
+    "precision": 0.9851097178683386,
+    "recall": 0.9751745539177658,
+    "f1": 0.9801169590643275,
+    "roc_auc": 0.9982448962241091,
+    "pr_auc": 0.9981027987765574,
+    "log_loss": 0.05454983464703875
+  },
+  "test_articles": 2749,
+  "intended_use": "Class project. Shows whether writing resembles the reliable or unreliable articles in the Kaggle Fake News dataset. It does not check facts.",
+  "limits": [
+    "Trained on English articles from around the 2016 US election.",
+    "Reads only the first 400 words.",
+    "Calmly written false stories can be scored as reliable."
+  ]
+}

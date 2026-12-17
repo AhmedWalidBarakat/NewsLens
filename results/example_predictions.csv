@@ -1,0 +1,6 @@
+article,style,prediction,unreliable_score,known_words
+City council approves new budget,Ordinary local news,Reliable,0.016,0.99
+Home team wins a close game,Ordinary sports news,Reliable,0.031,0.96
+Clinics open for flu shots,Ordinary health news,Reliable,0.317,0.96
+The kitchen cure they are hiding,"False story, sensational writing",Unreliable,0.999,0.99
+Moon to leave its orbit next month,"False story, calm newspaper writing",Reliable,0.015,0.99

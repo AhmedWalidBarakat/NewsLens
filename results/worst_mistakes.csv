@@ -1,0 +1,7 @@
+id,headline,dataset label,model says,score,words
+7270,Scientists Turn Spinach Leaf into Beating Human Heart Cells - Breitbart,Reliable,Unreliable,0.988,481
+13080,"Driver Arrested, Several Critically Injured After Car Ploughs Into Crowd in Helsinki",Reliable,Unreliable,0.974,212
+18273,"Carla Hall’s Southern Kitchen Likes It Hot, but Not Hellish - The New York Times",Reliable,Unreliable,0.972,1122
+4807,Donald J. Trump’s 10 Point Plan to Put America First: A Response,Unreliable,Reliable,0.004,1134
+15685,Comment on A Colorado Ballot Measure Could Make it Nearly Impossible to Ban Fracking by lyle,Unreliable,Reliable,0.005,2257
+17201,US Military Preps Transgender Army For Prolonged War On God [insert “U! S! A!” chant here],Unreliable,Reliable,0.007,712

@@ -1,0 +1,5 @@
+step,articles
+Raw file,20800
+After removing bodies under 30 words,19844
+After removing conflicting labels,19844
+After removing duplicate bodies,19600
