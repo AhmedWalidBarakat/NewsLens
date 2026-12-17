@@ -81,6 +81,20 @@ figures/  results/        charts and tables made by the notebook
 images/                   screenshots for this README
 ```
 
+## Testing on current news
+
+On Dec 17, 2026, we pasted each article into the live app without its headline, byline or captions. The score runs from 0 (reliable) to 1 (unreliable). The app read the first 400 words of each piece except the 396-word satire, which it read in full.
+
+| Article (source, date) | Score | Model says | Does it make sense? |
+|---|---|---|---|
+| News · [Carney’s meetings on AI regulation](https://globalnews.ca/news/12195277/mark-carney-ai-regulations-anthropic-openai/) (Global News, Dec 16, 2026) | 1.000 | Looks like the unreliable articles | Surprising. The reporter quotes Carney directly and points out what Ottawa still hasn’t explained. |
+| News · [Mild weather keeps Quebec ski hills closed](https://globalnews.ca/news/12194326/quebec-mild-december-weather-ski-hills-winter-activities/) (Global News, Dec 16, 2026) | 0.566 | Looks like the unreliable articles | We expected a lower score. The report names the ski hill and quotes people dealing with the lack of snow. |
+| Sports · [Buffalo beats Calgary in overtime](https://www.nhl.com/news/calgary-flames-buffalo-sabres-game-recap-december-15-2026) (NHL.com, Dec 15, 2026) | 0.862 | Looks like the unreliable articles | Surprising for a game recap. It gives the score, the timing of the goals and quotes from both teams. |
+| Opinion · [How the government handled BBC funding](https://www.theguardian.com/commentisfree/2026/dec/16/the-guardian-view-on-funding-the-bbc-a-botched-public-argument-has-jeopardised-trust) (The Guardian, Dec 16, 2026) | 1.000 | Looks like the unreliable articles | The editorial takes a clear position. That makes it different from a news report, but the score can’t tell us whether the argument is sound. |
+| Satire · [CIA agent wears a Canadian spy pin](https://thebeaverton.com/2026/12/cia-agent-wears-canadian-foreign-spy-pin-whenever-he-travels/) (The Beaverton, Dec 10, 2026) | 0.973 | Looks like the unreliable articles | The story is made up for a joke, so the label fits. The model gave the same label to all four other pieces, though. |
+
+The AI report and the editorial both scored higher than the satire. With just these five examples, we can see where the model struggles, but we can’t estimate its accuracy on current news.
+
 ## Limits
 
 - The model learned writing style, not truth. Our invented story about the moon leaving its orbit, written in calm newspaper language, gets a score of 0.015 (reliable).
@@ -105,7 +119,8 @@ We trained the final models and produced the results on our own computer.
 
 ## References
 
-- Dataset: https://www.kaggle.com/c/fake-news/data
+- Dataset (link from the assignment, not loading as of Dec 17, 2026): https://www.kaggle.com/c/fake-news/data
+- Public copy of the same dataset, used by our code: https://github.com/Sairamvinay/Fake-News-Dataset
 - TensorFlow text classification: https://www.tensorflow.org/tutorials/keras/text_classification
 - MLflow tracking: https://mlflow.org/docs/2.17.2/tracking.html
 - Streamlit: https://docs.streamlit.io
