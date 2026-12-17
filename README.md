@@ -147,10 +147,6 @@ Changing quotes and apostrophes left the AP and New York Times articles in their
 
 We are brothers and live together, so we worked on the whole project side by side rather than splitting it into parts.
 
-## Use of AI tools
-
-We used ChatGPT to review the assignment requirements, test the live app, run the follow-up checks and help write the review notebook and README. We also used Claude to review our work against the assignment requirements.
-
 We trained the final models and produced the original test results on our own computer.
 
 ## References
