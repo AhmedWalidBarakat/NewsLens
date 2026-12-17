@@ -3,7 +3,7 @@
 Final project: MLOps, end-to-end machine learning lifecycle
 **Mohamed Barakat and Ahmed Barakat**, Honours Bachelor of Artificial Intelligence, Durham College
 
-**Live app:** ADD-STREAMLIT-LINK-HERE
+**Live app:** https://newslens-vfoikwnw4bjvjgsnss82ga.streamlit.app/
 
 NewsLens reads a news article and scores how much its writing resembles the *unreliable* articles in the [Kaggle Fake News dataset](https://www.kaggle.com/c/fake-news/data). It judges writing style. It does not check facts.
 
