@@ -93,7 +93,25 @@ On Dec 17, 2026, we pasted each article into the live app without its headline, 
 | Opinion · [How the government handled BBC funding](https://www.theguardian.com/commentisfree/2026/dec/16/the-guardian-view-on-funding-the-bbc-a-botched-public-argument-has-jeopardised-trust) (The Guardian, Dec 16, 2026) | 1.000 | Looks like the unreliable articles | The editorial takes a clear position. That makes it different from a news report, but the score can’t tell us whether the argument is sound. |
 | Satire · [CIA agent wears a Canadian spy pin](https://thebeaverton.com/2026/12/cia-agent-wears-canadian-foreign-spy-pin-whenever-he-travels/) (The Beaverton, Dec 10, 2026) | 0.973 | Looks like the unreliable articles | The story is made up for a joke, so the label fits. The model gave the same label to all four other pieces, though. |
 
-The AI report and the editorial both scored higher than the satire. With just these five examples, we can see where the model struggles, but we can’t estimate its accuracy on current news.
+The AI regulation report and the editorial both scored higher than the satire. Since all five got the same label, we tried five more publishers to see if the pattern held.
+
+### Five more publishers
+
+We used the same settings and pasted only the article bodies. NewsLens read all 119 words of the CBC report and the first 400 words of each of the other four.
+
+| Article (source, date) | Score | Model says | Does it make sense? |
+|---|---|---|---|
+| [Michelle Bowman on inflation and interest rates](https://www.streetinsider.com/Reuters/Feds%2BBowman%2Bsays%2Bclosely%2Bwatching%2Binflation%2Bfor%2Bclues%2Bfor%2Bnext%2Brate%2Bmove/27482845.html) (Reuters via StreetInsider, Dec 16, 2026) | 0.862 | Looks like the unreliable articles | Surprising. The reporter quotes Michelle Bowman and explains what could affect the next rate decision. |
+| [How fears about AI spread](https://apnews.com/article/83d3c16834d60f9d62fd783e3de51697) (Associated Press, Dec 16, 2026) | 0.021 | Looks like the reliable articles | This fits the reporting style. The story includes interviews with people who disagree about the risks. |
+| [Proposed £150 household fee for the BBC](https://kiosknews.app/article/7de2ceb21acddf78) (BBC News via KioskNews, Dec 16, 2026) | 0.820 | Looks like the unreliable articles | It scored lower than the Guardian editorial on the same proposal (1.000), but both got the same label. |
+| [UN panel on AI risks for children](https://indianexpress.com/article/technology/tech-news-technology/un-outlines-ais-potential-for-child-harm-in-new-report-11004686/lite/) (The New York Times via The Indian Express, Dec 14, 2026) | 0.899 | Looks like the unreliable articles | Surprising. The article explains the panel’s findings and mentions potential benefits as well as risks. |
+| [Carney’s late disclosure fine](https://kiosknews.app/article/8100345457162376) (CBC News via KioskNews, Dec 16, 2026) | 0.756 | Looks like the unreliable articles | The report gives the amount of the fine and attributes the decision to the ethics watchdog. We expected a lower score. |
+
+**What we found.** NewsLens put 9 of the 10 articles in the unreliable group at the 0.5 cutoff. Only the AP article landed in the reliable group. Even two reports about AI risks scored very differently (AP 0.021 and The New York Times 0.899).
+
+The 98.1% accuracy came from the original dataset. We picked these ten examples by hand and didn’t independently verify their claims, so we can’t calculate accuracy on current news from them. Differences in vocabulary and writing style since the 2016 election could help explain the pattern, but these tests alone can’t tell us why it happened.
+
+**What we’d test next.** First, run the same saved examples through the notebook and the live app to check that the scores match. Then test a larger set of recent articles with independently verified labels from both classes. Keep the cutoff fixed and measure how often the model flags reliable reports, broken down by publisher and topic.
 
 ## Limits
 
