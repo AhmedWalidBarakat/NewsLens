@@ -1,5 +1,5 @@
 NewsLens: Fake News classification
 Mohamed Barakat and Ahmed Barakat
 
-Live app:          ADD-STREAMLIT-LINK-HERE
-GitHub repository: ADD-GITHUB-LINK-HERE
+Live app:          https://newslens-vfoikwnw4bjvjgsnss82ga.streamlit.app/
+GitHub repository: https://github.com/AhmedWalidBarakat/NewsLens
