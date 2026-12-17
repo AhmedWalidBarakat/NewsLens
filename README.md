@@ -151,8 +151,7 @@ We trained the final models and produced the original test results on our own co
 
 ## References
 
-- Dataset (link from the assignment, not loading as of Dec 17, 2026): https://www.kaggle.com/c/fake-news/data
-- Public copy of the same dataset, used by our code: https://github.com/Sairamvinay/Fake-News-Dataset
+- Dataset: https://www.kaggle.com/c/fake-news/data
 - TensorFlow text classification: https://www.tensorflow.org/tutorials/keras/text_classification
 - MLflow tracking: https://mlflow.org/docs/2.17.2/tracking.html
 - Streamlit: https://docs.streamlit.io
